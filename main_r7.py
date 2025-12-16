@@ -24,6 +24,7 @@ def buscar_noticias_mais_lidas(url: str, css_bloco_mais_lidas: str, css_links: s
     soup = BeautifulSoup(resposta.text, "html.parser")
 
     bloco = soup.select_one(css_bloco_mais_lidas)
+    bloco2 = soup.select()
     if not bloco:
         print("Não encontrei o bloco de 'mais lidas'. Verifique o seletor CSS.")
         return []
@@ -52,13 +53,13 @@ def buscar_noticias_mais_lidas(url: str, css_bloco_mais_lidas: str, css_links: s
 def main():
     # ================== CONFIGURAÇÃO ==================
     # Coloque aqui o site que você quer raspar:
-    url = "https://www.r7.com/"  # EXEMPLO – troque para o site que você quiser
+    url = "https://g1.globo.com/"  # EXEMPLO – troque para o site que você quiser
 
     # Este seletor CSS precisa ser ajustado para o site alvo.
     # Exemplo fictício: o G1 tem um bloco com data-attribute "mais lidas".
     # Use as ferramentas do navegador (Inspecionar elemento) para encontrar
     # o seletor certo.
-    css_bloco_mais_lidas = "#fusion-app > main:nth-child(4) > div:nth-child(1) > div:nth-child(1) > div:nth-child(19) > section:nth-child(1)"  # EXEMPLO – ajuste para o site real
+    css_bloco_mais_lidas = ".post-mais-lidas__content > ol:nth-child(1)"  # EXEMPLO – ajuste para o site real
 
     # Se quiser refinar o seletor dos links (por exemplo, `a.materia__link`)
     css_links = "a"
